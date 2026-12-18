@@ -50,7 +50,7 @@ jobs:
           elif mode == "usage":
               # needs the user_read permission on the key; without it this prints the HTTP 401 and fails
               r = call("https://api.elevenlabs.io/v1/user/subscription")
-              print("used", int(r["character_count"]), "limit", int(r["character_limit"]))
+              print("used", int(r["character_count"]), "limit", int(r["character_limit"]), "reset_unix", r.get("next_character_count_reset_unix"), "tier", r.get("tier"), "status", r.get("status"))
           elif mode in ("sfx", "music"):
               import re
               items = json.loads(base64.b64decode(os.environ["LINES"]).decode("utf-8"))
